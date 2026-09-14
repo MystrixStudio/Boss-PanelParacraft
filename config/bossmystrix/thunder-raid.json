@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "maxParticipants": 150,
+  "rosterRefreshTicks": 10,
+  "targetsPerWave": 12,
+  "waveIntervalTicks": 10,
+  "warningTicks": 32,
+  "maxPendingStrikes": 96,
+  "damageMultiplier": 0.45
+}

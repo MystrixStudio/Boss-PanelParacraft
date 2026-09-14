@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "boss": "Thunder Dragon",
+  "note": "R98: vida base 200000. Se lee antes de generar bosses nuevos y solo afecta spawns futuros.",
+  "stats": {
+    "maxHealth": 200000.0,
+    "attackDamage": 15.0,
+    "movementSpeed": 0.36
+  },
+  "targeting": {
+    "followRange": 96.0,
+    "targetRange": 160.0
+  },
+  "flight": {
+    "speed": 1.05,
+    "height": 34.0,
+    "orbitRadius": 23.0
+  },
+  "behavior": {
+    "autoAi": true,
+    "multiTarget": true,
+    "maxConcurrentAttacks": 3
+  },
+  "messages": {
+    "panelFeedback": false
+  }
+}

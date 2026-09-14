@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "scope": "global",
+  "note": "OP commands /submarino velocidad ... save here immediately. Changes apply live to all loaded submarines and to future submarines.",
+  "speed": {
+    "horizontal": 0.10,
+    "verticalAcceleration": 0.018,
+    "maxVertical": 0.12,
+    "maxHorizontalSafety": 0.55,
+    "spawnLift": 0.025
+  }
+}

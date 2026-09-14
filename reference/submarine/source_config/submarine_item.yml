@@ -1,0 +1,35 @@
+﻿#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+  
+lrd_submarine_capsule:
+  Id: INK_SAC
+  Model: 1
+  Display: "&fSubmarine Capsule"
+  Skills:
+  - consumeslot{} @self ~onUse
+  - playanimation{a=0;audience=World} @Self ~onUse
+  - projectile{v=15;
+               ti=1;
+               g=0.9;
+               bulletType=DISPLAY;
+               mat=INK_SAC;
+               model=1;
+               sfo=1;
+               sso=0;
+               syo=1.5;
+               sE=false;
+               tyo=0;
+               hr=0.25;
+               vr=0.25;
+               ps=.1;
+               ys=.1;
+               ts=.1;
+               d=15;
+               scale=1,1,1;
+               oE=LRD_submarine_spawn_from_capsule;
+               drawhitbox=false;
+               cd=1} @forward{f=5;y=10} ~onUse
+
+# 606KIM8XLO

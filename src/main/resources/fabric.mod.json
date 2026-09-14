@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "bossmystrix",
+  "version": "${version}",
+  "name": "BossMystrix - LittleRoom Hydra",
+  "description": "Native Fabric + GeckoLib port of the LittleRoom Hydra with built-in diagnostics, replacing MythicMobs and ModelEngine.",
+  "authors": [
+    "Greto"
+  ],
+  "contact": {},
+  "license": "CC0-1.0",
+  "icon": "assets/bossmystrix/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "value": "com.bossmystrix.Bossmystrix",
+        "adapter": "kotlin"
+      }
+    ],
+    "client": [
+      {
+        "value": "com.bossmystrix.client.BossmystrixClient",
+        "adapter": "kotlin"
+      }
+    ],
+    "fabric-datagen": [
+      {
+        "value": "com.bossmystrix.client.BossmystrixDataGenerator",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "mixins": [
+    "bossmystrix.mixins.json",
+    {
+      "config": "bossmystrix.client.mixins.json",
+      "environment": "client"
+    },
+    "bossmystrix.hydra.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.15",
+    "fabric-language-kotlin": "*",
+    "geckolib": ">=4.8.3",
+    "veil": "4.1.4"
+  },
+  "suggests": {
+    "veil-light-utility": "*"
+  }
+}

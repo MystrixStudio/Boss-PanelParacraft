@@ -1,0 +1,349 @@
+{
+  "hydra.bite": {
+    "sounds": [
+      "bossmystrix:bite_1",
+      "bossmystrix:bite_2"
+    ]
+  },
+  "hydra.death": {
+    "sounds": [
+      "bossmystrix:death"
+    ]
+  },
+  "hydra.death_poof": {
+    "sounds": [
+      "bossmystrix:death_poof"
+    ]
+  },
+  "hydra.dismember_head": {
+    "sounds": [
+      "bossmystrix:dismember_head"
+    ]
+  },
+  "hydra.flamethrower_40tick": {
+    "sounds": [
+      "bossmystrix:flamethrower_40tick"
+    ]
+  },
+  "hydra.flamethrower_loop": {
+    "sounds": [
+      "bossmystrix:flamethrower_loop",
+      "bossmystrix:flamethrower_loop_2"
+    ]
+  },
+  "hydra.growl": {
+    "sounds": [
+      "bossmystrix:growl_1",
+      "bossmystrix:growl_2",
+      "bossmystrix:growl_3"
+    ]
+  },
+  "hydra.grunt": {
+    "sounds": [
+      "bossmystrix:grunt_1",
+      "bossmystrix:grunt_2",
+      "bossmystrix:grunt_3",
+      "bossmystrix:grunt_4",
+      "bossmystrix:grunt_5",
+      "bossmystrix:grunt_6"
+    ]
+  },
+  "hydra.hit": {
+    "sounds": [
+      "bossmystrix:hit_1",
+      "bossmystrix:hit_2",
+      "bossmystrix:hit_3",
+      "bossmystrix:hit_4"
+    ]
+  },
+  "hydra.land": {
+    "sounds": [
+      "bossmystrix:land"
+    ]
+  },
+  "hydra.leap": {
+    "sounds": [
+      "bossmystrix:leap"
+    ]
+  },
+  "hydra.spotted_roar": {
+    "sounds": [
+      "bossmystrix:spotted_roar"
+    ]
+  },
+  "hydra.ground_crack": {
+    "sounds": [
+      "bossmystrix:ground_crack_1",
+      "bossmystrix:ground_crack_2",
+      "bossmystrix:ground_crack_3"
+    ]
+  },
+  "hydra.player_slash_warning": {
+    "sounds": [
+      "bossmystrix:magic_ground2"
+    ]
+  },
+  "hydra.summon_chant": {
+    "sounds": [
+      "bossmystrix:tower_skeleton_summoning_chant"
+    ]
+  },
+  "submarine.hatch_open": {
+    "sounds": [
+      "bossmystrix:hatch_open"
+    ]
+  },
+  "submarine.hatch_shut": {
+    "sounds": [
+      "bossmystrix:hatch_shut"
+    ]
+  },
+  "submarine.sonar_ping": {
+    "sounds": [
+      "bossmystrix:sonar_ping"
+    ]
+  },
+  "submarine.drone": {
+    "sounds": [
+      "bossmystrix:drone"
+    ]
+  },
+  "dragon.stage3.idle": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_3_idle_0",
+        "volume": 0.7,
+        "attenuation_distance": 192
+      },
+      {
+        "name": "bossmystrix:dragon/dragon_3_idle_1",
+        "volume": 0.7,
+        "attenuation_distance": 192
+      },
+      {
+        "name": "bossmystrix:dragon/dragon_3_idle_2",
+        "volume": 0.7,
+        "attenuation_distance": 192
+      },
+      {
+        "name": "bossmystrix:dragon/dragon_3_idle_3",
+        "volume": 0.7,
+        "attenuation_distance": 192
+      },
+      {
+        "name": "bossmystrix:dragon/dragon_3_idle_4",
+        "volume": 0.7,
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "dragon.stage3.hurt": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_3_hurt_0",
+        "volume": 0.7,
+        "attenuation_distance": 224
+      },
+      {
+        "name": "bossmystrix:dragon/dragon_3_hurt_1",
+        "volume": 0.7,
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "dragon.stage3.death": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_3_death",
+        "volume": 0.7,
+        "attenuation_distance": 384
+      }
+    ]
+  },
+  "dragon.stage3.step": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_3_step",
+        "volume": 0.7,
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "dragon.stage3.wing_flap_up": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_3_wing_flap_up",
+        "pitch": 1.0,
+        "volume": 0.7,
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "dragon.stage3.wing_flap_down": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_3_wing_flap_down",
+        "pitch": 1.0,
+        "volume": 0.7,
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "dragon.breath_start": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_breath_start",
+        "volume": 0.7,
+        "attenuation_distance": 288
+      }
+    ]
+  },
+  "dragon.breath_hold": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_breath_hold",
+        "volume": 0.7,
+        "attenuation_distance": 288
+      }
+    ]
+  },
+  "dragon.projectile": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_projectile",
+        "volume": 0.7,
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "dragon.thunder.attack": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/thunder_attack",
+        "volume": 0.34,
+        "attenuation_distance": 352
+      }
+    ]
+  },
+  "dragon.thunder.tail_swing": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/thunder_tail_swing",
+        "volume": 0.4,
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "dragon.crystal.wing_flap": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/crystal_wing_flap",
+        "attenuation_distance": 192,
+        "volume": 0.7
+      }
+    ]
+  },
+  "dragon.crystal.roar": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/crystal_roar",
+        "attenuation_distance": 352,
+        "volume": 0.7
+      }
+    ]
+  },
+  "dragon.crystal.charge": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/crystal_charge",
+        "attenuation_distance": 288,
+        "volume": 0.7
+      }
+    ]
+  },
+  "dragon.crystal.warning": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/crystal_warning",
+        "attenuation_distance": 256,
+        "volume": 0.7
+      }
+    ]
+  },
+  "dragon.crystal.sky_warning": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/crystal_sky_warning",
+        "attenuation_distance": 352,
+        "volume": 0.7
+      }
+    ]
+  },
+  "dragon.crystal.echo": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/crystal_echo_0",
+        "weight": 1,
+        "attenuation_distance": 256,
+        "volume": 0.7
+      },
+      {
+        "name": "bossmystrix:dragon/crystal_echo_1",
+        "weight": 1,
+        "attenuation_distance": 256,
+        "volume": 0.7
+      },
+      {
+        "name": "bossmystrix:dragon/crystal_echo_2",
+        "weight": 1,
+        "attenuation_distance": 256,
+        "volume": 0.7
+      }
+    ]
+  },
+  "dragon.crystal.explosion": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/crystal_explosion",
+        "attenuation_distance": 320,
+        "volume": 0.7
+      }
+    ]
+  },
+  "dragon.crystal.explosion_heavy": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/crystal_explosion_heavy",
+        "attenuation_distance": 384,
+        "volume": 0.7
+      }
+    ]
+  },
+  "dragon.thunder.charge": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_breath_start",
+        "volume": 0.36,
+        "attenuation_distance": 288
+      }
+    ]
+  },
+  "dragon.thunder.beam_hold": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_breath_hold",
+        "volume": 0.3,
+        "attenuation_distance": 288
+      }
+    ]
+  },
+  "dragon.thunder.projectile": {
+    "sounds": [
+      {
+        "name": "bossmystrix:dragon/dragon_projectile",
+        "volume": 0.32,
+        "attenuation_distance": 256
+      }
+    ]
+  }
+}

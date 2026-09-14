@@ -1,0 +1,18 @@
+{
+  "stages": [
+    { "type": "veil:blit", "shader": "bossmystrix:boss_highlights", "in": "minecraft:main", "out": "bloom" },
+    { "type": "veil:blit", "shader": "bossmystrix:boss_blur_h", "in": "bloom", "out": "bloom_h" },
+    { "type": "veil:blit", "shader": "bossmystrix:boss_blur_v", "in": "bloom_h", "out": "bloom" },
+    { "type": "veil:blit", "shader": "bossmystrix:boss_blur_h", "in": "bloom", "out": "bloom_h" },
+    { "type": "veil:blit", "shader": "bossmystrix:boss_blur_v", "in": "bloom_h", "out": "bloom" },
+    { "type": "veil:blit", "shader": "bossmystrix:boss_visual_engine", "in": "minecraft:main", "out": "veil:post" }
+  ],
+  "framebuffers": {
+    "bloom": { "depth": false, "format": "RGBA8", "autoClear": true, "linear": true },
+    "bloom_h": { "depth": false, "format": "RGBA8", "autoClear": true, "linear": true }
+  },
+  "textures": {
+    "BloomSampler": { "type": "framebuffer", "name": "bloom" }
+  },
+  "priority": 1385
+}

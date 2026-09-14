@@ -1,0 +1,327 @@
+{
+  "credit": "Made with Blockbench",
+  "textures": {
+    "0": "bossmystrix:item/submarine_capsule_carmesi_oscuro",
+    "particle": "bossmystrix:item/submarine_capsule_carmesi_oscuro"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        -1,
+        6
+      ],
+      "to": [
+        9,
+        7,
+        9
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7,
+          0,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            6,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            9,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            3,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6,
+            11,
+            3,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            9,
+            8,
+            6,
+            11
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        8,
+        6
+      ],
+      "to": [
+        9,
+        9,
+        9
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7,
+          8,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            10,
+            12,
+            11
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3,
+            11,
+            6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6,
+            11,
+            9,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11,
+            6,
+            14,
+            7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            3,
+            9,
+            0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            3,
+            9,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        7,
+        6.5
+      ],
+      "to": [
+        8.5,
+        8,
+        8.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7.5,
+          8,
+          6.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            7,
+            13,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11,
+            8,
+            13,
+            9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            9,
+            11,
+            11,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11,
+            9,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            11,
+            8,
+            9,
+            6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            11,
+            8,
+            9,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "gui_light": "front",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        39,
+        0
+      ],
+      "translation": [
+        0,
+        4.75,
+        0
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        39,
+        0
+      ],
+      "translation": [
+        0,
+        4.75,
+        0
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        39,
+        0
+      ],
+      "translation": [
+        3.5,
+        4.75,
+        0
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        39,
+        0
+      ],
+      "translation": [
+        4,
+        4.75,
+        0
+      ]
+    },
+    "ground": {
+      "rotation": [
+        47,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        5.5,
+        0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        130,
+        43
+      ],
+      "translation": [
+        2.25,
+        4.25,
+        0
+      ],
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0.75,
+        4,
+        0
+      ]
+    }
+  }
+}

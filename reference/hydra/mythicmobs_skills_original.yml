@@ -1,0 +1,516 @@
+﻿#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+
+LR_HYDRA_spot_player:
+  Cooldown: 10
+  Skills:
+  - state{s=spot_player;p=2;delay=10} @self
+  - sound{s=littleroom_hydra:hydra.spotted_roar;v=10;sc=HOSTILE;pitch=<random.float.0.9to1.1>} @self
+  - setvar{var=caster.roar;val=true;type=STRING;duration=100} @self
+  - gcd{ticks=80} @self
+
+
+LR_HYDRA_blood_fx_melee:
+  Skills:
+  - e:p{p=block;m=magenta_concrete;a=10;hs=.15;vs=.15} @forward{f=1.25;y=1.6}
+
+LR_HYDRA_blood_fx_projectile:
+  Skills:
+  - raytrace{
+      entitySkill=[
+        - e:p{p=block;m=magenta_concrete;a=10;hs=.15;vs=.15}
+      ]} @targetlocation
+  
+
+### RECOIL ###
+
+LR_HYDRA_recoil_step:
+  Skills:
+  - recoil{r=10;pitch=-.4} @eir{r=32}
+  - delay 1
+  - recoil{r=10;pitch=.3} @eir{r=32}
+  - delay 1
+  - recoil{r=10;pitch=-.2} @eir{r=32}
+  - delay 1
+  - recoil{r=10;pitch=.1} @eir{r=32}
+  
+LR_HYDRA_recoil:
+  Skills:
+  - recoil{r=10;pitch=-.4}
+  - delay 1
+  - recoil{r=10;pitch=.3}
+  - delay 1
+  - recoil{r=10;pitch=-.2}
+  - delay 1
+  - recoil{r=10;pitch=.1}
+
+LR_HYDRA_recoil_big_PIR:
+  Skills:
+  - recoil{r=20;pitch=-.8} @pir{r=32}
+  - delay 1
+  - recoil{r=20;pitch=.6} @pir{r=32}
+  - delay 1
+  - recoil{r=20;pitch=-.4} @pir{r=32}
+  - delay 1
+  - recoil{r=20;pitch=.2} @pir{r=32}
+
+LR_HYDRA_recoil_big:
+  Skills:
+  - recoil{r=20;pitch=-.8}
+  - delay 1
+  - recoil{r=20;pitch=.6}
+  - delay 1
+  - recoil{r=20;pitch=-.4}
+  - delay 1
+  - recoil{r=20;pitch=.2}
+
+
+### SPAWN ###
+
+LR_HYDRA_spawn:
+  Skills:
+  - gcd{ticks=80}
+  - setspeed{s=1} @self
+  - bodyrotation{rde=0;rdu=200} @self
+  - skill{s=LR_HYDRA_bossbar_set} @self
+  - partvis{mid=piglin_mech;pid=fire;v=false} @self
+  - brightness{b=15;s=15;pid=fire} @self
+
+## BOSSBAR ##
+
+LR_HYDRA_bossbar_set:
+  Skills:
+  - barCreate{
+    name="LR_HYDRA";
+    display="<caster.name>";
+    value=1.0;color=PURPLE;
+    style=SEGMENTED_6
+    } @self
+
+LR_HYDRA_bossbar_damage:
+  Conditions:
+  - damagecause{c=FIRE_TICK} false
+  Skills:
+  - brightness{b=15;s=15} @self
+  - barSet{name="LR_HYDRA";display="<caster.name>";value=<caster.hp>/<caster.mhp>;color=WHITE;style=SOLID} @self
+  - delay 2
+  - brightness{b=-1;s=-1} @self
+  - barSet{name="LR_HYDRA";display="<caster.name>";value=<caster.hp>/<caster.mhp>;color=PURPLE;style=SOLID} @self
+  - delay 2
+  - barSet{name="LR_HYDRA";display="<caster.name>";value=<caster.hp>/<caster.mhp>;color=WHITE;style=SOLID} @self
+  - delay 2
+  - barSet{name="LR_HYDRA";display="<caster.name>";value=<caster.hp>/<caster.mhp>;color=PURPLE;style=SOLID} @self
+
+
+### SLOW ROTATION ###
+
+LR_HYDRA_stop_turn:
+  Conditions:
+  - varequals{var=caster.turning;v=true} false
+  TargetConditions:
+  - fieldofview{angle=90} true
+  Skills:
+  - state{s=turn_right;p=7;r=true} @self
+  - state{s=turn_left;p=7;r=true} @self
+  
+
+LR_HYDRA_turn_right:
+  Conditions: 
+  - varequals{var=caster.leap;val=true} false
+  - offgcd true
+  TargetConditions:
+  - fieldofview{angle=140;r=270} true
+  Skills:
+  - state{s=turn_right;cd=3;p=7;li=5;lo=5} @self
+  - setvar{var=caster.turning;val=true;type=STRING;d=20} @self
+  - setrotation{relative=true;yaw=1} @self
+
+LR_HYDRA_turn_left:
+  Conditions: 
+  - varequals{var=caster.leap;val=true} false
+  - offgcd true
+  TargetConditions:
+  - fieldofview{angle=140;r=90} true
+  Skills:
+  - state{s=turn_left;cd=3;p=7;li=5;lo=5} @self
+  - setvar{var=caster.turning;val=true;type=STRING;d=20} @self
+  - setrotation{relative=true;yaw=-1} @self
+
+
+### RANDOM BITES ###
+
+LR_HYDRA_detect_bite_locations:
+  Skills:
+  - totem{md=2;oH=LR_HYDRA_detect_bite_left;hR=2;vR=3;drawhitbox=false} @modelpart{pid=bite_left}
+  - totem{md=2;oH=LR_HYDRA_detect_bite_right;hR=2;vR=3;drawhitbox=false} @modelpart{pid=bite_right}
+  - totem{md=2;oH=LR_HYDRA_detect_bite_center;hR=2;vR=3;drawhitbox=false} @modelpart{pid=bite_center}
+
+LR_HYDRA_detect_bite_left:
+  Skills:
+  - signal{s=BITE_LEFT} @self
+
+LR_HYDRA_detect_bite_right:
+  Skills:
+  - signal{s=BITE_RIGHT} @self
+  
+LR_HYDRA_detect_bite_center:
+  Skills:
+  - signal{s=BITE_CENTER} @self
+  
+  
+LR_HYDRA_bite_1:
+  Cooldown: 5
+  Conditions:
+  - varequals{var=caster.flamethrower;val=true} false
+  - varequals{var=caster.head_1;val=missing} false
+  - varequals{var=caster.bite_center;v=true} false
+  Skills:
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=10} @self
+  - sound{s=littleroom_hydra:hydra.bite;v=2;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=15} @self
+  - totem{md=2;oH=LR_HYDRA_bite_damage;hR=2;vR=3;drawhitbox=false;delay=20;repeat=6;repeati=1} @modelpart{pid=jaw_head_1}
+  - setvar{var=caster.bite_center;val=true;type=STRING;d=40} @self
+  - state{s=head_1_bite;p=2;li=4;lo=4} @self
+  
+LR_HYDRA_bite_2:
+  Cooldown: 5
+  Conditions:
+  - varequals{var=caster.bite_center;v=true} false
+  Skills:
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=10} @self
+  - sound{s=littleroom_hydra:hydra.bite;v=2;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=15} @self
+  - totem{md=2;oH=LR_HYDRA_bite_damage;hR=2;vR=3;drawhitbox=false;delay=20;repeat=6;repeati=1} @modelpart{pid=jaw_head_2}
+  - setvar{var=caster.bite_center;val=true;type=STRING;d=40} @self
+  - state{s=head_2_bite;p=3;li=4;lo=4} @self
+  
+LR_HYDRA_bite_3:
+  Cooldown: 3
+  Conditions:
+  - varequals{var=caster.head_3;val=missing} false
+  - varequals{var=caster.bite_left;v=true} false
+  Skills:
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=10} @self
+  - sound{s=littleroom_hydra:hydra.bite;v=2;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=15} @self
+  - totem{md=2;oH=LR_HYDRA_bite_damage;hR=2;vR=3;drawhitbox=false;delay=20;repeat=6;repeati=1} @modelpart{pid=jaw_head_3}
+  - setvar{var=caster.bite_left;val=true;type=STRING;d=40} @self
+  - state{s=head_3_bite;p=4;li=4;lo=4} @self
+  
+LR_HYDRA_bite_4:
+  Cooldown: 5
+  Conditions:
+  - varequals{var=caster.flamethrower;val=true} false
+  - varequals{var=caster.bite_center;v=true} false
+  Skills:
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=10} @self
+  - sound{s=littleroom_hydra:hydra.bite;v=2;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=15} @self
+  - totem{md=2;oH=LR_HYDRA_bite_damage;hR=2;vR=3;drawhitbox=false;delay=20;repeat=6;repeati=1} @modelpart{pid=jaw_head_4}
+  - setvar{var=caster.bite_center;val=true;type=STRING;d=40} @self
+  - state{s=head_4_bite;p=5;li=4;lo=4} @self
+  
+LR_HYDRA_bite_5:
+  Cooldown: 3
+  Conditions:
+  - varequals{var=caster.head_5;val=missing} false
+  - varequals{var=caster.bite_right;v=true} false
+  Skills:
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=10} @self
+  - sound{s=littleroom_hydra:hydra.bite;v=2;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=15} @self
+  - totem{md=2;oH=LR_HYDRA_bite_damage;hR=2;vR=3;drawhitbox=false;delay=20;repeat=6;repeati=1} @modelpart{pid=jaw_head_5}
+  - setvar{var=caster.bite_right;val=true;type=STRING;d=40} @self
+  - state{s=head_5_bite;p=6;li=4;lo=4} @self
+
+
+LR_HYDRA_bite_damage:
+  Skills:
+  - basedamage{m=1}
+  - throw{v=4;vy=3}
+  
+  
+#### STOMPS ####
+
+LR_HYDRA_right_stomp:
+  Cooldown: 10
+  TargetConditions:
+  - distance{d=<32} true
+  - fieldofview{angle=130;r=315} true
+  Conditions:
+  - offgcd true
+  Skills:
+  - gcd{ticks=60}
+  - setSkillCooldown{skill=LR_HYDRA_left_stomp;seconds=15} @self
+  - setrotation{relative=true;yaw=1;repeat=20;repeati=1} @self
+  - skill{s=LR_HYDRA_recoil_big;delay=35} @pir{r=24}
+  - projectile{v=12;i=7;oT=[ - summon{t=LR_HYDRA_ground_crack_fx}];hs=true;mr=32;delay=35;sE=false;origin=@modelpart{pid=right_front_finger_2};fo=true} @target
+  - totem{md=2;oS=[ - summon{t=LR_HYDRA_ground_crack_fx}];oH=LR_HYDRA_stomp_damage;hr=3;vr=2;drawhitbox=false;delay=35;yo=-1} @modelpart{pid=right_front_finger_2;em=false}
+  - state{s=stomp_right;p=7} @self
+
+LR_HYDRA_left_stomp:
+  Cooldown: 10
+  TargetConditions:
+  - distance{d=<32} true
+  - fieldofview{angle=130;r=45} true
+  Conditions:
+  - offgcd true
+  Skills:
+  - gcd{ticks=60}
+  - setSkillCooldown{skill=LR_HYDRA_right_stomp;seconds=15} @self
+  - setrotation{relative=true;yaw=-1;repeat=20;repeati=1} @self
+  - skill{s=LR_HYDRA_recoil_big;delay=35} @pir{r=24}
+  - projectile{v=12;i=7;oT=[ - summon{t=LR_HYDRA_ground_crack_fx}];hs=true;mr=32;delay=35;sE=false;origin=@modelpart{pid=left_front_finger_2};fo=true} @target
+  - totem{md=2;oS=[ - summon{t=LR_HYDRA_ground_crack_fx}];oH=LR_HYDRA_stomp_damage;hr=3;vr=2;drawhitbox=false;delay=35;yo=-1} @modelpart{pid=left_front_finger_2;em=false}
+  - state{s=stomp_left;p=7} @self
+  
+  
+### TAIL SWIPE ###
+
+LR_HYDRA_tail_swipe_right:
+  Cooldown: 10
+  TargetConditions:
+  - distance{d=<16} true
+  - fieldofview{angle=90;r=200} true
+  Conditions:
+  - varequals{var=caster.leap;val=true} false
+  - varequals{var=caster.tailswipe;val=true} false
+  Skills:
+  - setvar{var=caster.tailswipe;val=true;type=STRING;duration=60} @self
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=20} @self
+  - state{s=tail_swipe_right;lo=10;p=8} @self
+  - totem{md=2;oH=LR_HYDRA_tail_damage;drawhitbox=false;delay=20;repeat=10;repeati=1;yo=-1} @modelpart{pid=tail;em=false}
+
+LR_HYDRA_tail_swipe_left:
+  Cooldown: 10
+  TargetConditions:
+  - distance{d=<16} true
+  - fieldofview{angle=90;r=145} true
+  Conditions:
+  - varequals{var=caster.leap;val=true} false
+  - varequals{var=caster.tailswipe;val=true} false
+  Skills:
+  - setvar{var=caster.tailswipe;val=true;type=STRING;duration=60} @self
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=20} @self
+  - state{s=tail_swipe_left;lo=10;p=8} @self
+  - totem{md=2;oH=LR_HYDRA_tail_damage;drawhitbox=false;delay=20;repeat=10;repeati=1;yo=-1} @modelpart{pid=tail;em=false}
+  
+LR_HYDRA_tail_damage:
+  Skills:
+  - basedamage{m=1}
+  - throw{v=10;vy=5}
+  
+### LEAP TURN ###
+
+LR_HYDRA_leap_turn_right:
+  Cooldown: 5
+  TargetConditions:
+  - fieldofview{angle=90;r=190} true
+  Conditions:
+  - varequals{var=caster.tailswipe;val=true} false
+  - offgcd true
+  Skills:
+  - gcd{ticks=60}
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=15} @self
+  - sound{s=littleroom_hydra:hydra.leap;v=5;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=20} @self
+  - sound{s=littleroom_hydra:hydra.land;v=5;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=40} @self
+  - skill{s=LR_HYDRA_recoil;delay=25} @pir{r=32}
+  - skill{s=LR_HYDRA_recoil_big;delay=45} @pir{r=32}
+  - setvar{var=caster.leap;val=true;type=STRING;duration=80} @self
+  - state{s=leap_turn_right;p=9;li=5;lo=5} @self
+  - setrotation{relative=true;yaw=8;repeat=20;repeati=1;delay=25} @self
+
+LR_HYDRA_leap_turn_left:
+  Cooldown: 5
+  TargetConditions:
+  - fieldofview{angle=90;r=170} true
+  Conditions:
+  - varequals{var=caster.tailswipe;val=true} false
+  - offgcd true
+  Skills:
+  - gcd{ticks=60}
+  - sound{s=littleroom_hydra:hydra.grunt;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=15} @self
+  - sound{s=littleroom_hydra:hydra.leap;v=5;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=20} @self
+  - sound{s=littleroom_hydra:hydra.land;v=5;sc=HOSTILE;pitch=<random.float.0.9to1.1>;delay=40} @self
+  - skill{s=LR_HYDRA_recoil;delay=25} @pir{r=32}
+  - skill{s=LR_HYDRA_recoil_big;delay=45} @pir{r=32}
+  - setvar{var=caster.leap;val=true;type=STRING;duration=60} @self
+  - state{s=leap_turn_left;p=9;li=5;lo=5} @self
+  - setrotation{relative=true;yaw=-8;repeat=20;repeati=1;delay=25} @self
+  
+  
+### FLAMETHROWER ###
+
+LR_HYDRA_head_1_flamethrower:
+  Cooldown: 20
+  Conditions:
+  - varequals{var=caster.head_1;val=missing} false
+  - varequals{var=caster.flamethrower;val=true} false
+  - varequals{var=caster.leap;val=true} false
+  - varequals{var=caster.roar;val=true} false
+  TargetConditions:
+  - distance{d=<32} true
+  - fieldofview{angle=145} true
+  Skills:
+  - setSkillCooldown{skill=LR_HYDRA_head_4_flamethrower;seconds=15} @self
+  - setvar{var=caster.flamethrower;val=true;type=STRING;duration=40} @self
+  - state{s=head_1_flamethrower;p=2} @self
+  - sound{s=littleroom_hydra:hydra.flamethrower_40tick;v=4;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>;delay=30} @self
+  - skill{s=LR_HYDRA_flamethrower_head_1;repeat=45;repeati=1;delay=30} @modelpart{pid=head_1_target}
+
+  
+LR_HYDRA_flamethrower_head_1:
+  Conditions:
+  - varequals{var=caster.head_1;val=missing} false
+  Skills:
+  - sound{s=littleroom_hydra:hydra.flamethrower_loop;v=0.75;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>} @self
+  - projectile{bulletType=MOB;
+               oS=[ - e:p{p=lava;a=1;hs=.15;vs=.15;cd=0.5}];
+               oH=LR_HYDRA_flamethrower_hit;
+               interpolation=4;
+               mob=LR_HYDRA_flamethrower_fx;
+               v=15;
+               i=1;
+               hR=1;
+               vR=1;
+               md=20;
+               ac=.98;
+               hnp=false;
+               origin=@modelpart{pid=jaw_head_1};
+               fromorigin=true;
+               syo=-1;
+               sfo=0;
+               sso=1;
+               sE=false;
+               g=-.02;
+               byo=0;
+               bounce=true;
+               bv=0.5;
+               eso=<random.float.-1to1>}
+
+  
+
+LR_HYDRA_head_4_flamethrower:
+  Cooldown: 20
+  Conditions:
+  - varequals{var=caster.flamethrower;val=true} false
+  - varequals{var=caster.leap;val=true} false
+  - varequals{var=caster.roar;val=true} false
+  TargetConditions:
+  - distance{d=<32} true
+  - fieldofview{angle=145} true
+  Skills:
+  - setSkillCooldown{skill=LR_HYDRA_head_1_flamethrower;seconds=15} @self
+  - setvar{var=caster.flamethrower;val=true;type=STRING;duration=40} @self
+  - state{s=head_4_flamethrower;p=5} @self
+  - sound{s=littleroom_hydra:hydra.flamethrower_40tick;v=4;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>;delay=20} @self
+  - skill{s=LR_HYDRA_flamethrower_head_4;repeat=40;repeati=1;delay=20} @modelpart{pid=head_4_target}
+
+  
+LR_HYDRA_flamethrower_head_4:
+  Skills:
+  - sound{s=littleroom_hydra:hydra.flamethrower_loop;v=1;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>} @self
+  - projectile{bulletType=MOB;
+               oS=[ - e:p{p=lava;a=1;hs=.15;vs=.15;cd=0.5}];
+               oH=LR_HYDRA_flamethrower_hit;
+               interpolation=4;
+               mob=LR_HYDRA_flamethrower_fx;
+               v=25;
+               i=1;
+               hR=1;
+               vR=1;
+               md=20;
+               ac=.98;
+               hnp=false;
+               origin=@modelpart{pid=jaw_head_4};
+               fromorigin=true;
+               syo=-1;
+               sfo=0;
+               sso=1;
+               sE=false;
+               g=-.02;
+               byo=0;
+               bounce=true;
+               bv=0.5;
+               eso=<random.float.-1to1>}
+  
+  
+  
+  
+LR_HYDRA_flamethrower_hit:
+  Skills:
+  - hit{a=1}
+  - ignite{d=60}  
+  
+  
+### BREAK HEAD ###
+
+LR_HYDRA_random_head_break:
+  Cooldown: 20
+  Conditions:
+  - offgcd true
+  Skills:
+  - randomskill{s=LR_HYDRA_break_head_1,LR_HYDRA_break_head_5,LR_HYDRA_break_head_3} @self
+
+LR_HYDRA_break_head_1:
+  Conditions:
+  - varequals{var=caster.head_1;val=missing} false
+  Skills:
+  - gcd{ticks=40} @self
+  - sound{s=littleroom_hydra:hydra.dismember_head;v=5;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>} @self
+  - skill{s=LR_HYDRA_recoil} @pir{r=16}
+  - state{s=head_break;p=7} @self
+  - summon{t=LR_HYDRA_dismembered_head} @modelpart{pid=neck_4_head_1}
+  - throw{v=4;vy=4} @children{target=armorstands}
+  - e:p{p=reddust;color=#e44ffd;a=75;hs=.5;vs=.5} @modelpart{pid=neck_4_head_1}
+  - e:p{p=falling_obsidian_tear;a=1;hs=.25;vs=.25;repeat=120;repeati=5} @modelpart{pid=neck_4_head_1}
+  - changepart{mid=lr_hydra;pid=neck_5_head_1;nmid=lr_hydra_parts;npid=neck_end} @self
+  - setvar{var=caster.head_1;val=missing;type=STRING} @self
+  - partvis{m=lr_hydra;p=neck_4_head_1;child=true} @self
+
+LR_HYDRA_break_head_5:
+  Conditions:
+  - varequals{var=caster.head_5;val=missing} false
+  Skills:
+  - gcd{ticks=40} @self
+  - sound{s=littleroom_hydra:hydra.dismember_head;v=5;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>} @self
+  - state{s=head_break;p=7} @self
+  - summon{t=LR_HYDRA_dismembered_head} @modelpart{pid=neck_5_head_5}
+  - throw{v=4;vy=4} @children{target=armorstands}
+  - skill{s=LR_HYDRA_recoil} @pir{r=16}
+  - e:p{p=reddust;color=#e44ffd;a=75;hs=.5;vs=.5} @modelpart{pid=neck_5_head_5}
+  - e:p{p=falling_obsidian_tear;a=1;hs=.25;vs=.25;repeat=120;repeati=5} @modelpart{pid=neck_5_head_5}
+  - changepart{mid=lr_hydra;pid=neck_6_head_5;nmid=lr_hydra_parts;npid=neck_end} @self
+  - setvar{var=caster.head_5;val=missing;type=STRING} @self
+  - partvis{m=lr_hydra;p=neck_5_head_5;child=true} @self
+
+LR_HYDRA_break_head_3:
+  Conditions:
+  - varequals{var=caster.head_3;val=missing} false
+  Skills:
+  - gcd{ticks=40} @self
+  - sound{s=littleroom_hydra:hydra.dismember_head;v=5;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>} @self
+  - state{s=head_break;p=7} @self
+  - summon{t=LR_HYDRA_dismembered_head} @modelpart{pid=neck_6_head_3}
+  - throw{v=4;vy=4} @children{target=armorstands}
+  - e:p{p=reddust;color=#e44ffd;a=75;hs=.5;vs=.5} @modelpart{pid=neck_6_head_3}
+  - skill{s=LR_HYDRA_recoil} @pir{r=16}
+  - e:p{p=reddust;color=#e44ffd;a=75;hs=.5;vs=.5} @modelpart{pid=neck_6_head_3}
+  - e:p{p=falling_obsidian_tear;a=1;hs=.25;vs=.25;repeat=120;repeati=5} @modelpart{pid=neck_6_head_3}
+  - changepart{mid=lr_hydra;pid=neck_7_head_3;nmid=lr_hydra_parts;npid=neck_end} @self
+  - setvar{var=caster.head_3;val=missing;type=STRING} @self
+  - partvis{m=lr_hydra;p=neck_6_head_3;child=true} @self
+  
+  
+  
+### DEATH ###
+
+LR_HYDRA_death:
+  Skills:
+  - sound{s=littleroom_hydra:hydra.death;v=5;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>} @self
+  - sound{s=littleroom_hydra:hydra.land;v=5;sc=HOSTILE;cd=1;pitch=<random.float.1.0to1.1>;delay=50} @self
+  - skill{s=LR_HYDRA_recoil} @pir{r=32}
+  - brightness{b=-1;s=-1;delay=2} @self
+  - skill{s=LR_HYDRA_recoil_big;delay=50} @pir{r=32}
+  - skill{s=LR_HYDRA_recoil;delay=60} @pir{r=32}
+  - skill{s=LR_HYDRA_recoil;delay=70} @pir{r=32}
+  - e:p{p=poof;a=15;hs=.5;vs=.5;delay=100} @modelpart{pid=left;em=false}
+  - e:p{p=poof;a=15;hs=.5;vs=.5;delay=100} @modelpart{pid=right;em=false}
+  - e:p{p=poof;a=15;hs=.5;vs=.5;delay=100} @modelpart{pid=neck;em=false}

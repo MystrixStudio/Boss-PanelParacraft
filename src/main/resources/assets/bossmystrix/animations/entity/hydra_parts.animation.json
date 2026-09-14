@@ -1,0 +1,384 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hydra_parts.passive": {
+      "animation_length": 4,
+      "loop": true,
+      "bones": {
+        "neck_end": {
+          "rotation": {
+            "0": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.791667": {
+              "post": [
+                16.264663,
+                -2.400065,
+                -0.699982
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.875": {
+              "post": [
+                15,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "2.875": {
+              "post": [
+                6.248167,
+                0.300008,
+                0.087498
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "4": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "4": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.hydra_parts.idle": {
+      "animation_length": 4,
+      "loop": true
+    },
+    "animation.hydra_parts.turn_right": {
+      "animation_length": 3,
+      "loop": true
+    },
+    "animation.hydra_parts.turn_left": {
+      "animation_length": 3,
+      "loop": true
+    },
+    "animation.hydra_parts.stomp_right": {
+      "animation_length": 3
+    },
+    "animation.hydra_parts.stomp_left": {
+      "animation_length": 3
+    },
+    "animation.hydra_parts.tail_swipe_left": {
+      "animation_length": 2.25
+    },
+    "animation.hydra_parts.tail_swipe_right": {
+      "animation_length": 2.25
+    },
+    "animation.hydra_parts.leap_turn_right": {
+      "animation_length": 3,
+      "bones": {
+        "neck_end": {
+          "rotation": {
+            "0": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.375": {
+              "post": [
+                15.123529,
+                -7.243049,
+                -1.951551
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.916667": {
+              "post": [
+                0.123529,
+                -7.243049,
+                -1.951551
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "3": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "3": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.hydra_parts.leap_turn_left": {
+      "animation_length": 3,
+      "bones": {
+        "neck_end": {
+          "rotation": {
+            "0": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.375": {
+              "post": [
+                15.123529,
+                -7.243049,
+                -1.951551
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.916667": {
+              "post": [
+                0.123529,
+                -7.243049,
+                -1.951551
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "3": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "3": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.hydra_parts.head_1_bite": {
+      "animation_length": 2
+    },
+    "animation.hydra_parts.head_1_flamethrower": {
+      "animation_length": 5
+    },
+    "animation.hydra_parts.head_1_bite_top": {
+      "animation_length": 2.5
+    },
+    "animation.hydra_parts.head_2_bite": {
+      "animation_length": 2.5
+    },
+    "animation.hydra_parts.head_2_bite_top": {
+      "animation_length": 2.5
+    },
+    "animation.hydra_parts.head_3_bite": {
+      "animation_length": 2.5,
+      "bones": {
+        "neck_end": {
+          "rotation": {
+            "0": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.75": {
+              "post": [
+                5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1": {
+              "post": [
+                20,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "2.5": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "2.5": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.hydra_parts.head_3_bite_top": {
+      "animation_length": 2.5,
+      "bones": {
+        "neck_end": {
+          "rotation": {
+            "0": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1": {
+              "post": [
+                -2.521545,
+                -7.492821,
+                0.329023
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.25": {
+              "post": [
+                11.229802,
+                -7.024519,
+                0.308459
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.708333": {
+              "post": [
+                19.345964,
+                -4.631925,
+                0.203396
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "2.5": {
+              "post": [
+                17.5,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "2.5": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.hydra_parts.head_4_bite": {
+      "animation_length": 2.5
+    },
+    "animation.hydra_parts.head_4_flamethrower": {
+      "animation_length": 4
+    },
+    "animation.hydra_parts.head_5_bite": {
+      "animation_length": 2.5
+    },
+    "animation.hydra_parts.head_break": {
+      "animation_length": 2
+    }
+  }
+}

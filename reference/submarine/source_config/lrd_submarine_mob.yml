@@ -1,0 +1,59 @@
+﻿#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+LRD_SUBMARINE: 
+  Type: DOLPHIN 
+  Display: 'lrd_submarine'
+  Options:
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+    Collidable: true
+    Silent: true
+    Invincible: true
+    MovementSpeed: 0.025
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+  Skills:
+  - model{m=lrd_submarine;usm=true;drive=false;ride=true;step=1} @self ~onSpawn
+  - model{m=lrd_submarine;usm=true;drive=false;ride=true;step=1} @self ~onLoad
+  - BodyRotation{mh=0;mb=0;mnh=0;mnb=0;rde=0;rdu=0} @self ~onSpawn
+  - BodyRotation{mh=0;mb=0;mnh=0;mnb=0;rde=0;rdu=0} @self ~onLoad
+  - throw{v=2;vy-5;fromorigin=true;origin=@selflocation{y=2}} @eir{r=24;conditions=[ - boundingboxesoverlap]} ~onTimer:1
+  - velocity{m=add;x=0;y=0.025;z=0;repeat=20;repeati=1} @self ~onSpawn
+  - skill{s=LRD_submarine_enter} @self ~onInteract
+  - skill{s=LRD_submarine_setland} @self ~onTimer:1
+  - e:p{p=poof;a=100;hs=1;vs=1;y=1;s=0.1} @self ~onSpawn
+  - sound{s=littleroom_submarine:sonar_ping;v=1;sc=HOSTILE} @self ~onTimer:120 ?modelhaspassengers{mid=lrd_submarine;p=seat}
+  - oxygen{amount=40} @modelpassengers{mid=lrd_submarine;p=seat} ~onTimer:10
+  - mountmodel{int=false;
+               d=false;
+               mid=lrd_submarine;
+               p=seat;
+               mode=[
+               - move{front=<skill.var.meg:front>;side=0} @self
+               - brightness{p=lights;b=15;s=15} @self
+               - brightness{p=interior_layer;b=10;s=10} @self
+               - brightness{p=yoke;b=10;s=10} @self
+               - tint{m=lrd_submarine;p=interior_layer;c=ff0000} @self
+               - tint{m=lrd_submarine;p=yoke;c=ff0000} @self
+               - skill{s=LRD_submarine_steer_left} @self ?variableInRange{var=skill.meg:side;value=>0}
+               - skill{s=LRD_submarine_steer_right} @self ?variableInRange{var=skill.meg:side;value=<0}
+               - skill{s=LRD_submarine_remove_lean} @self ?variableInRange{var=skill.meg:side;value=0}
+               - skill{s=LRD_submarine_dismount} @trigger ?variableEquals{var=skill.meg:sneak;value=1}
+               - sound{s=littleroom_submarine:drone;v=1;sc=HOSTILE;cd=2} @self ?!variableInRange{var=skill.meg:front;value=0}
+               - skill{s=LRD_submarine_descend} @modelpassengers{mid=lrd_submarine;p=seat} ?variableEquals{var=skill.meg:jump;value=1}
+               - skill{s=LRD_submarine_ascend} @modelpassengers{mid=lrd_submarine;p=seat} ?variableEquals{var=skill.meg:jump;value=1}
+               - e:p{p=bubble;a=4;hs=.1;vs=.1} @modelpart{pid=blades;em=false} ?!variableInRange{var=skill.meg:front;value=0}
+               - skill{s=LRD_submarine_spin_blades} @self ?variableInRange{var=skill.meg:front;value=0}
+               ]} @trigger{conditions=[ - yDiff{diff=>0} true ]} ~onInteract
+
+
+
+SQUIDBOY:
+  Type: SQUID
+  Options:
+    MovementSpeed: 5

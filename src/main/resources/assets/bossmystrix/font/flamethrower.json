@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_01.png","ascent":12,"height":24,"chars":["⛿"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_02.png","ascent":12,"height":24,"chars":["⛾"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_03.png","ascent":12,"height":24,"chars":["⛽"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_04.png","ascent":12,"height":24,"chars":["⛼"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_05.png","ascent":12,"height":24,"chars":["⛻"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_06.png","ascent":12,"height":24,"chars":["⛺"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_07.png","ascent":12,"height":24,"chars":["⛹"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_08.png","ascent":12,"height":24,"chars":["⛸"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_09.png","ascent":12,"height":24,"chars":["🁉"]},
+    {"type":"bitmap","file":"bossmystrix:flamethrower/flamet_10.png","ascent":12,"height":24,"chars":["🁊"]}
+  ]
+}

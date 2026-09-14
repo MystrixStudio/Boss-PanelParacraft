@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.bossmystrix.hydra.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DisplayAccessor",
+    "TextDisplayAccessor",
+    "RangedAttributeMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

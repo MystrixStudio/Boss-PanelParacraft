@@ -1,0 +1,10 @@
+{
+  "stages": [
+    {
+      "type": "veil:blit",
+      "shader": "bossmystrix:hydra_screen_fx",
+      "in": "minecraft:main"
+    }
+  ],
+  "priority": 1350
+}

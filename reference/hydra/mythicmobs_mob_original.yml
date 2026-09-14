@@ -1,0 +1,122 @@
+﻿#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+LR_HYDRA: 
+  Type: IRON_GOLEM
+  Display: "Hydra"
+  Health: 1000
+  Damage: 2
+  AITargetSelectors:
+  - players
+  AIGoalSelectors:
+  - clear
+  DamageModifiers:
+    - FIRE 0.0
+    - SUFFOCATION 0.0
+  Modules:
+    ThreatTable: true
+  Options:
+    MaxCombatDistance: 32 
+    Silent: true
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+    FollowRange: 32
+    Despawn: NEVER
+    MovementSpeed: 0
+  Skills:
+  - CancelEvent{sync=true} @self ~onInteract
+  - CancelEvent{sync=true} @self ~onAttack
+  - model{m=lr_hydra;usm=true;d=false;lp=true} @self ~onSpawn
+  - model{m=lr_hydra;usm=true;d=false;lp=true} @self ~onLoad
+  - skill{s=LR_HYDRA_bossbar_set} @self ~onSpawn
+  - velocity{m=set;x=0;y=-1;z=0} @self ~onTimer:1
+  - skill{s=LR_HYDRA_bossbar_damage} @self ~onDamaged
+  - sudoskill{s=LR_HYDRA_blood_fx_melee;cat=true} @trigger ~onDamaged ?damagecause{cause=ENTITY_ATTACK}
+  - sudoskill{s=LR_HYDRA_blood_fx_projectile;cat=true} @trigger ~onDamaged ?damagecause{cause=PROJECTILE}
+  - skill{s=LR_HYDRA_spot_player} @self ~onEnterCombat
+  - skill{s=LR_HYDRA_turn_right} @target ~onTimer:1
+  - skill{s=LR_HYDRA_turn_left} @target ~onTimer:1
+  - skill{s=LR_HYDRA_stop_turn} @target ~onTimer:20
+  - skill{s=LR_HYDRA_detect_bite_locations} @self ~onTimer:5
+  - skill{s=LR_HYDRA_bite_1} @self ~onSignal:BITE_CENTER
+  - skill{s=LR_HYDRA_bite_2} @self ~onSignal:BITE_CENTER
+  - skill{s=LR_HYDRA_bite_3} @self ~onSignal:BITE_LEFT
+  - skill{s=LR_HYDRA_bite_4} @self ~onSignal:BITE_CENTER
+  - skill{s=LR_HYDRA_bite_5} @self ~onSignal:BITE_RIGHT
+  - skill{s=LR_HYDRA_right_stomp} @target ~onTimer:20
+  - skill{s=LR_HYDRA_left_stomp} @target ~onTimer:20
+  - skill{s=LR_HYDRA_tail_swipe_right} @pir{r=32} ~onTimer:20
+  - skill{s=LR_HYDRA_tail_swipe_left} @pir{r=32} ~onTimer:20
+  - skill{s=LR_HYDRA_leap_turn_right} @target ~onTimer:20
+  - skill{s=LR_HYDRA_leap_turn_left} @target ~onTimer:20
+  - skill{s=LR_HYDRA_head_1_flamethrower} @target ~onTimer:20
+  - skill{s=LR_HYDRA_head_4_flamethrower} @target ~onTimer:20
+  - skill{s=LR_HYDRA_random_head_break} @self ~onDamaged <50%
+  - sound{s=littleroom_hydra:hydra.growl;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>} @self ~onTimer:60 .5
+  - throw{v=3;vy=-1} @eir{r=5} ~onTimer:1
+  - state{s=passive;p=1} @self ~onSpawn
+  - skill{s=LR_HYDRA_death} @self ~onDeath
+  
+  
+LR_HYDRA_flamethrower_fx:
+  Type: TEXT_DISPLAY
+  Display: "PARTICLE"
+  Options:
+    Collidable: false
+  DisplayOptions:
+    Text: "⛿"
+    BackgroundColor: 0000000000
+    BlockLight: 15
+    SkyLight: 15
+    Billboard: CENTER
+    Scale: 8,8,8
+  Skills:
+  - displaytransformation{action=add;transformation=right_rotation;value=<random.25to45>} @self ~onTimer:1
+  - displaytransformation{action=set;transformation=translation;value=<random.float.-0.15to0.15>,<random.float.-0.15to0.15>,<random.float.-0.15to0.15>} @self ~onSpawn
+  - settextdisplay{text="⛾";delay=2} @self ~onSpawn
+  - settextdisplay{text="⛽";delay=4} @self ~onSpawn
+  - settextdisplay{text="⛼";delay=6} @self ~onSpawn
+  - settextdisplay{text="⛻";delay=8} @self ~onSpawn
+  - settextdisplay{text="⛺";delay=10} @self ~onSpawn
+  - settextdisplay{text="⛹";delay=12} @self ~onSpawn
+  - settextdisplay{text="⛸";delay=14} @self ~onSpawn
+  - settextdisplay{text="🁉";delay=16} @self ~onSpawn
+  - settextdisplay{text="🁊";delay=18} @self ~onSpawn
+  - settextdisplay{text=" ";delay=20} @self ~onSpawn
+  - remove{delay=20} @self ~onSpawn
+  
+  
+LR_HYDRA_dismembered_head:
+  Type: ARMOR_STAND
+  Options:
+    Invincible: true
+  Skills:
+  - model{m=lr_hydra_head;usm=true;step=1;d=false} @self ~onSpawn
+  - model{m=lr_hydra_head;usm=true;step=1;d=false} @self ~onLoad
+  - BodyClamp{mh=0;mb=0;rde=0;rdu=0} @self ~onSpawn
+  - BodyClamp{mh=0;mb=0;rde=0;rdu=0} @self ~onLoad
+  - state{s=land;cd=10} @self ~onTimer:1 ?onground
+  - skill{s=LR_HYDRA_recoil;cd=10} @pir{r=12} ~onTimer:1 ?onground
+  - e:p{p=falling_obsidian_tear;a=5;hs=.25;vs=.25} @modelpart{pid=neck_3_head_4} ~onTimer:1
+  - remove{delay=70;cd=10} @self ~onTimer:1 ?onground
+  
+  
+LR_HYDRA_ground_crack_fx:
+  Type: ARMOR_STAND
+  Options:
+    Invincible: true
+  Skills:
+  - model{m=lr_hydra_ground_break;usm=true;step=1;d=false} @self ~onSpawn
+  - model{m=lr_hydra_ground_break;usm=true;step=1;d=false} @self ~onLoad
+  - BodyClamp{mh=0;mb=0;rde=0;rdu=0} @self ~onSpawn
+  - BodyClamp{mh=0;mb=0;rde=0;rdu=0} @self ~onLoad
+  - remove{delay=40} @self ~onSpawn
+  - sound{s=littleroom_hydra:hydra.ground_crack;v=4;sc=HOSTILE;pitch=<random.float.0.9to1.1>} @self ~onSpawn
+  - velocity{m=set;x=0;y=-100;z=0} @self ~onTimer:1
+  - lockmodel{l=true;delay=5} @self ~onSpawn
+  - spin{duration=1;velocity=<random.float.0to100>} @self ~onSpawn
+  - effect:particle{p=block;m=dirt;a=25;hs=.5;vs=.15} @self ~onSpawn
+  - skill{s=LR_HYDRA_recoil} @pir{r=24} ~onSpawn
+  - damage{a=1} @pir{r=4} ~onSpawn
+  - throw{v=4;vy=6} @pir{r=4} ~onSpawn

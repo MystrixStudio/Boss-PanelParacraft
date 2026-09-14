@@ -1,0 +1,152 @@
+﻿#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+## ITEM ##
+
+LRD_submarine_spawn_from_capsule:
+  Skills:
+  - message{m="WATER"} @everyone
+  - summon{t=LRD_SUBMARINE;cd=1}
+
+
+
+## STEERING SUBMARINE ##
+
+#LEFT FORWARD#
+LRD_submarine_steer_left:
+  Conditions:
+  - variableInRange{var=skill.meg:front;value=>0} orelsecast LRD_submarine_steer_left_reverse
+  Skills:
+  - setvar{var=caster.turning;val=true;type=STRING;duration=5}
+  - state{s=turn_left;p=20;li=5;lo=5;cd=1} @self
+  - setrotation{relative=true;yaw=-2} @self
+  
+ #LEFT REVERSE#
+LRD_submarine_steer_left_reverse:
+  Conditions:
+  - variableInRange{var=skill.meg:front;value=<0} orelsecast LRD_submarine_steer_left_stationary
+  Skills:
+  - setvar{var=caster.turning;val=true;type=STRING;duration=5}
+  - state{s=turn_left;p=20;li=5;lo=5;cd=1} @self
+  - setrotation{relative=true;yaw=2} @self
+
+ #LEFT STATIONARY#
+LRD_submarine_steer_left_stationary:
+  Conditions:
+  - variableInRange{var=skill.meg:front;value=0}
+  Skills:
+  - setvar{var=caster.turning;val=true;type=STRING;duration=5}
+  - state{s=turn_left;p=20;li=5;lo=5;cd=1} @self
+  - setrotation{relative=true;yaw=-1} @self
+  
+  
+  
+  
+#RIGHT FORWARD#
+LRD_submarine_steer_right:
+  Conditions:
+  - variableInRange{var=skill.meg:front;value=>0} orelsecast LRD_submarine_steer_right_reverse
+  Skills:
+  - state{s=turn_right;p=20;li=5;lo=5;cd=1} @self
+  - setrotation{relative=true;yaw=2} @self
+  
+ #LEFT REVERSE#
+LRD_submarine_steer_right_reverse:
+  Conditions:
+  - variableInRange{var=skill.meg:front;value=<0} orelsecast LRD_submarine_steer_right_stationary
+  Skills:
+  - state{s=turn_right;p=20;li=5;lo=5;cd=1} @self
+  - setrotation{relative=true;yaw=-2} @self
+
+ #LEFT STATIONARY#
+LRD_submarine_steer_right_stationary:
+  Conditions:
+  - variableInRange{var=skill.meg:front;value=0}
+  Skills:
+  - state{s=turn_right;p=20;li=5;lo=5;cd=1} @self
+  - setrotation{relative=true;yaw=1} @self
+  
+
+#REMOVE LEAN#
+LRD_submarine_remove_lean:
+  Skills:
+  - state{s=turn_right;p=20;r=true} @self
+  - state{s=turn_left;p=20;r=true} @self
+  
+  
+  
+## SPIN BLADES ##
+  
+LRD_submarine_spin_blades:
+  Skills:
+  - state{s=blades_spin;p=5;li=6;lo=6} @self
+  
+LRD_submarine_stop_blades:
+  Skills:
+  - state{s=blades_spin;p=5;r=true} @self
+  
+  
+  
+### ENTER / EXIT ###
+
+LRD_submarine_enter:
+  Cooldown: 1
+  TriggerConditions:
+  - yDiff{diff=>0} true 
+  Conditions:
+  - ModelHasPassengers false
+  Skills:
+  - state{s=enter} @self
+  - sound{s=littleroom_submarine:hatch_open;v=1;sc=HOSTILE;p="<random.float.0.9to1.2>"} @self
+  - sound{s=littleroom_submarine:hatch_shut;v=1;sc=HOSTILE;p="<random.float.0.9to1.2>";delay=15} @self
+  
+  
+LRD_submarine_dismount:
+  Cooldown: 1
+  Skills:
+  - state{s=exit} @self
+  - sound{s=littleroom_submarine:hatch_open;v=1;sc=HOSTILE;p="<random.float.0.9to1.2>"} @self
+  - sound{s=littleroom_submarine:hatch_shut;v=1;sc=HOSTILE;p="<random.float.0.9to1.2>";delay=15} @self
+  - delay 7
+  - brightness{p=lights;b=-1;s=-1} @self
+  - brightness{p=interior_layer;b=-1;s=-1} @self
+  - brightness{p=yoke;b=-1;s=-1} @self
+  - tint{m=lrd_submarine;p=interior_layer;c=ffffff} @self
+  - tint{m=lrd_submarine;p=yoke;c=ffffff} @self
+  - state{s=blades_spin;p=5;r=true} @self
+  - dismountmodel{mid=lrd_submarine;p=seat;d=false} 
+  
+
+## ASCEND / DESCEND ##
+
+LRD_submarine_descend:
+  TargetConditions:
+  - pitch{p=>5}
+  Conditions:
+  - modelhaspassengers{mid=lrd_submarine;p=seat} true
+  Skills:
+  - velocity{m=add;x=0;y=-0.025;z=0} @self
+  - state{s=descend;p=15;li=10;lo=10;cd=1} @self
+
+LRD_submarine_ascend:
+  TargetConditions:
+  - pitch{p=<-5}
+  Conditions:
+  - modelhaspassengers{mid=lrd_submarine;p=seat} true
+  Skills:
+  - velocity{m=add;x=0;y=0.025;z=0} @self
+  - state{s=ascend;p=15;li=10;lo=10;cd=1} @self
+  
+  
+## LAND ##
+
+LRD_submarine_setland:
+  Cooldown: 2
+  Conditions:
+  - inblock{b=water} false
+  - onground true
+  Skills:
+  - dropitem{i=lrd_submarine_capsule} @self
+  #- e:p{p=poof;a=100;hs=1;vs=1;y=1;s=0.1} @self
+  - remove @self

@@ -1,0 +1,10 @@
+{
+  "stages": [
+    {
+      "type": "veil:blit",
+      "shader": "bossmystrix:crystal_pressure_fx",
+      "in": "minecraft:main"
+    }
+  ],
+  "priority": 1360
+}

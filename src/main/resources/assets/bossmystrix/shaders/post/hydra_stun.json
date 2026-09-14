@@ -1,0 +1,20 @@
+{
+  "targets": [ "swap" ],
+  "passes": [
+    {
+      "name": "bossmystrix_hydra_screen_fx",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "uniforms": [
+        { "name": "Mode", "values": [ 3.0 ] },
+        { "name": "Strength", "values": [ 1.0 ] },
+        { "name": "Phase", "values": [ 0.0 ] }
+      ]
+    },
+    {
+      "name": "blit",
+      "intarget": "swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "boss": "Hydra",
+  "note": "R98: maxHealth usa puntos de vida reales. 400000 = 400k de vida. Se aplica a spawns futuros.",
+  "stats": {
+    "baseDamageHearts": 7.0,
+    "roarImpulse": 5.0,
+    "summonHealthScale": 1.0,
+    "summonDamageScale": 1.0,
+    "summonArmorScale": 1.0,
+    "maxHealth": 400000.0
+  },
+  "messages": {
+    "panelFeedback": false
+  }
+}

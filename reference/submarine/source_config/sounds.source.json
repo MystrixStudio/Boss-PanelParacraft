@@ -1,0 +1,22 @@
+{
+    "hatch_open": {
+        "sounds": [
+            "littleroom_submarine:hatch_open"
+        ]
+    },
+    "hatch_shut": {
+        "sounds": [
+            "littleroom_submarine:hatch_shut"
+        ]
+    },
+    "sonar_ping": {
+        "sounds": [
+            "littleroom_submarine:sonar_ping"
+        ]
+    },
+    "drone": {
+        "sounds": [
+            "littleroom_submarine:drone"
+        ]
+    }
+}

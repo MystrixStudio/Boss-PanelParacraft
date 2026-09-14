@@ -1,0 +1,6 @@
+{
+  "stages": [
+    { "type": "veil:blit", "shader": "bossmystrix:thunder_energy_fx", "in": "minecraft:main" }
+  ],
+  "priority": 1370
+}

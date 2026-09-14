@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "boss": "Crystal Dragon",
+  "note": "R98: vida base 200000. Se lee antes de generar bosses nuevos y solo afecta spawns futuros.",
+  "stats": {
+    "maxHealth": 200000.0,
+    "attackDamage": 38.0,
+    "movementSpeed": 0.3
+  },
+  "targeting": {
+    "followRange": 96.0,
+    "targetRange": 160.0
+  },
+  "flight": {
+    "speed": 0.78,
+    "height": 40.0,
+    "orbitRadius": 31.0
+  },
+  "behavior": {
+    "autoAi": true,
+    "multiTarget": true,
+    "maxConcurrentAttacks": 2
+  },
+  "messages": {
+    "panelFeedback": false
+  }
+}
